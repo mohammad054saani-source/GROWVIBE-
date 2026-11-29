@@ -38,8 +38,6 @@ button{border-radius:20px;padding:14px 28px;font-size:18px;border:none;cursor:po
 <p><a href="login.html" style="color:#a3e635">Already have account? Log In</a></p>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let gender="";
-function setGender(g){gender=g;let m=document.getElementById('maleBtn');let f=document.getElementById('femaleBtn');m.classList.toggle('active',g==='Male');f.classList.toggle('active',g==='Female');m.style.background=g==='Male'?'#a3e635':'#222';m.style.color=g==='Male'?'black':'white';f.style.background=g==='Female'?'#a3e635':'#222';f.style.color=g==='Female'?'black':'white';document.getElementById('genderTxt').innerText='Selected: '+g+' ✓';}
 async function signup(){
 let name=document.getElementById('name').value;let birth=document.getElementById('birth').value;let username=document.getElementById('username').value;let email=document.getElementById('email').value;let pw=document.getElementById('password').value;let job=document.getElementById('job').value;let business=document.getElementById('business').value;let hide=document.getElementById('hideName').checked;
 if(!name||!birth||!gender||!username||!email||!pw){document.getElementById('msg').innerText='Fill Name, Birth Date, Gender, Username, Email, Password - All Required';return;}
