@@ -1,8 +1,28 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta http-equiv="refresh" content="0; url=home.html">
-<script>window.location.href="home.html";</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWVIBE - Welcome</title>
+<style>
+body{background:#0a0a0a;color:white;text-align:center;font-family:Arial;padding:20px}
+.logo{font-size:80px;font-weight:bold}
+.logo span{color:#a3e635}
+h1{font-size:48px;letter-spacing:2px;margin-bottom:5px}
+p{color:#ccc}
+button{border-radius:20px;padding:14px 28px;font-size:18px;border:none;cursor:pointer;margin:8px;width:90%;max-width:320px}
+.guest{background:#a3e635;color:black;font-weight:bold}
+.signup{background:white;color:black;font-weight:bold}
+.login{background:#222;color:white;border:1px solid #555}
+</style>
 </head>
-<body>Loading GROWVIBE...</body>
+<body>
+<div class="logo">G<span>↗</span></div>
+<h1>GROWVIBE</h1>
+<p>Don't just post. Grow.<br>Small creators get seen first.</p>
+<br>
+<button class="guest" onclick="window.location.href='home.html?guest=1'">Watch as Guest - No Register</button><br>
+<button class="signup" onclick="window.location.href='auth/signup.html'">Sign Up - Free</button><br>
+<button class="login" onclick="window.location.href='auth/login.html'">Log In</button>
+<p style="font-size:13px;color:#888">Watch videos and pictures first, enjoy the app,<br>register later if you like it.</p>
+</body>
 </html>
