@@ -1,59 +1,70 @@
 <!DOCTYPE html>
 <html>
 <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GROWVIBE - Explore</title>
 <style>
-body{background:#0a0a0a;color:white;text-align:center;font-family:Arial;padding:20px}
-h1{color:#a3e635;font-size:48px;letter-spacing:2px}
-button{border-radius:20px}
-h1{color:#a3e635;font-size:40px}
-p{color:#ccc}
-button{background:#a3e635;color:black;border:none;padding:10px 20px;width:auto;margin:10px;font-size:16px;font-weight:bold;border-radius:10px}
-.white{background:white}
-.card{background:#111;border:1px solid #a3e635;border-radius:10px;padding:12px;margin:10px auto;width:90%;text-align:left;color:white;font-size:14px;max-height:80px;overflow:hidden}
-.card.open{max-height:none}
-.small{font-size:12px;color:#a3e635}
+body{background:#0a0a0a;color:white;font-family:Arial;padding:0;margin:0;padding-bottom:140px}
+.topbar{padding:12px 16px}
+.logo{font-size:28px;font-weight:bold}
+.logo span{color:#a3e635}
+h2{padding:0 16px}
+.card{background:#111;margin:10px;border-radius:16px;padding:12px}
+.card .who{font-weight:bold}
+.card .caption{margin:8px 0}
+.card img,.card video{width:100%;border-radius:12px}
+.follow{background:#a3e635;color:black;border:none;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.searchbar{position:fixed;bottom:60px;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;border-top:1px solid #333}
+.searchbar input{flex:1;padding:12px;border-radius:20px;border:none;font-size:16px}
+.searchbar button{background:#a3e635;border:none;border-radius:20px;padding:12px 16px;font-weight:bold}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
+.bottomnav button{background:none;border:none;color:white;font-size:16px;cursor:pointer}
 </style>
 </head>
 <body>
-<h1>GROWVIBE</h1>
-<p>Don't just post. Grow.</p>
-<p>Explore - All Posts</p>
-<button onclick="loadPosts()">Refresh Posts</button><br>
-<button class="white" onclick="goHome()">Back to Home</button>
-<div id="posts"></div>
-<p style="font-size:12px;color:#888">v1.0 - Small creators get seen first.</p>
+<div class="topbar"><div class="logo">G<span>↗</span> GROWVIBE</div></div>
+<h2>Trending Videos</h2>
+<div id="posts"><p style="text-align:center;color:#888">Loading...</p></div>
+<h2>Suggested Profiles</h2>
+<div id="profiles"><p style="text-align:center;color:#888">Loading profiles...</p></div>
+<div class="searchbar"><input id="q" placeholder="Search videos, profiles, pages..."><button onclick="doSearch()">Search</button></div>
+<div class="bottomnav">
+<button onclick="window.location.href='home.html'">🏠 Home</button>
+<button onclick="window.location.href='explore.html'">🔍 Search</button>
+<button onclick="window.location.href='post.html'">➕</button>
+<button onclick="window.location.href='reels.html'">🎬 Reels</button>
+<button onclick="window.location.href='profile.html'">👤 Profile</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://jmindaqnutuooogunctk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://jmindaqnutuooogunctk.supabase.co";const SUPABASE_KEY="sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 async function loadPosts(){
-document.getElementById("posts").innerHTML = "Loading...";
-let { data, error } = await supabaseClient.from("posts").select("*").order("created_at", {ascending:false});
-if(error){ document.getElementById("posts").innerHTML = "Error: " + error.message; return; }
-if(!data || data.length===0){ document.getElementById("posts").innerHTML = "No posts yet. Be the first!"; return; }
-let html = "";
-data.forEach(function(post, i){
-let t = post.text || "";
-let mediaHtml = "";
-if(post.media_url){
-mediaHtml = '<br><img src="'+post.media_url+'" style="width:100%">';
+let {data}=await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(20);
+let el=document.getElementById('posts');
+if(!data||data.length===0){el.innerHTML='<p style="text-align:center;color:#888">No posts yet.</p>';return;}
+el.innerHTML=data.map(p=>{
+let media='';
+if(p.image_url){if(p.image_url.includes('.mp4')||p.image_url.includes('video')){media=`<video src="${p.image_url}" controls muted playsinline preload="metadata" onclick="window.location.href='reels.html'"></video>`;}else{media=`<img src="${p.image_url}">`;}}
+return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="caption">${p.content||''}</div>${media}<br><button class="follow" onclick="alert('Follow - Sign Up to Follow')">Follow</button> <button style="background:#222;color:white;border:none;border-radius:20px;padding:8px 16px" onclick="window.location.href='reels.html'">▶ Reels</button></div>`;
+}).join('');
 }
-html += '<div class="card">' + t + mediaHtml + '<br><br><input id="cm'+i+'" placeholder="Write a comment..."><button onclick="addComment(\''+post.id+'\',\'cm'+i+'\')">Comment</button></div>';
-});
-document.getElementById("posts").innerHTML = html;
+async function loadProfiles(){
+let {data}=await sb.from('posts').select('username').limit(10);
+let el=document.getElementById('profiles');
+let names=[...new Set((data||[]).map(x=>x.username).filter(Boolean))];
+if(names.length===0){el.innerHTML='<p style="text-align:center;color:#888">No profiles yet.</p>';return;}
+el.innerHTML=names.map(n=>`<div class="card">${n} <button class="follow" style="float:right" onclick="alert('Follow ${n} - Sign Up to Follow')">Follow</button><div style="clear:both;font-size:12px;color:#888">Follow back = Friends</div></div>`).join('');
 }
-async function addComment(postId, inputId){
-let txt = document.getElementById(inputId).value;
-if(!txt){ return; }
-let { error } = await supabaseClient.from("comments").insert([{ post_id: postId, text: txt }]);
-if(error){ alert("Error: " + error.message); return; }
-document.getElementById(inputId).value = "";
-alert("Comment posted!");
+function doSearch(){
+let q=document.getElementById('q').value.toLowerCase();
+if(!q){alert('Type something to search');return;}
+let cards=document.querySelectorAll('#posts .card');
+let found=0;
+cards.forEach(c=>{if(c.innerText.toLowerCase().includes(q)){c.style.display='block';found++;}else{c.style.display='none';}});
+alert(found+' results for '+q);
 }
-function goHome(){ window.location.href = "home.html"; }
-loadPosts();
+loadPosts();loadProfiles();
 </script>
 </body>
 </html>
