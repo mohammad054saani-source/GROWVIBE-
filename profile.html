@@ -1,46 +1,64 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>GROWVIBE - My Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWVIBE - My Dashboard</title>
 <style>
-body{background:#0a0a0a;color:white;text-align:center;font-family:Arial;padding:20px}
-h1{color:#a3e635;font-size:48px;letter-spacing:2px}
-h1{color:#a3e635;font-size:40px}
-p{color:#ccc}
-button{background:#a3e635;color:black;border:none;padding:10px 20px;width:auto;margin:10px;font-size:16px;font-weight:bold;border-radius:10px}
-.white{background:white}
-.box{background:#111;border:1px solid #a3e635;border-radius:10px;padding:15px;margin:10px auto;width:90%}
+body{background:#0a0a0a;color:white;font-family:Arial;padding:16px;padding-bottom:80px}
+.logo{font-size:28px;font-weight:bold}
+.logo span{color:#a3e635}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.box{background:#111;border-radius:16px;padding:14px}
+.box b{font-size:22px}
+.box small{color:#888}
+.full{grid-column:span 2}
+.green{color:#a3e635}
+button{border-radius:20px;padding:10px 16px;border:none;cursor:pointer;background:#a3e635;color:black;font-weight:bold;margin:6px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
+.bottomnav button{background:none;border:none;color:white;font-size:16px}
 </style>
 </head>
 <body>
-<h1>GROWVIBE</h1>
-<p>Don't just post. Grow.</p>
-<p>My Profile</p>
-<div class="box">
-<p style="font-size:28px">👤</p>
-<p id="name">GROWVIBE Creator</p>
-<p id="email" style="font-size:14px">Your email will show after login</p>
-<p style="font-size:14px">Posts: <span id="count">...</span></p>
+<div class="logo">G<span>↗</span> GROWVIBE</div>
+<h2>Personal Dashboard</h2>
+<p><b id="name">GROWVIBE Creator</b> • <span id="email">Your email will show after login</span></p>
+<p>Username: <b id="username">@growvibe</b> • Occupation: <b id="job">Creator</b> • Real Name: <span id="hideTxt">Shown</span></p>
+<button onclick="window.location.href='home.html'">🏠 Back to Home</button>
+<div class="grid">
+<div class="box">My Views<br><b id="views">0</b><br><small class="green">↑ +12.4%</small></div>
+<div class="box">My Likes ❤️<br><b id="likes">0</b><br><small class="green">↑ +8.2%</small></div>
+<div class="box">My Followers<br><b id="followers">0</b><br><small class="green">↑ +5.1%</small></div>
+<div class="box">My Friends<br><b id="friends">0</b><br><small class="green">↑ +3.6%</small></div>
+<div class="box full">My Earnings 💰<br><b id="earnings">$0.00</b><br><small>Gifts: <span id="giftEarn">$0.00</span> • Subscriptions: <span id="subEarn">$0.00</span></small></div>
+<div class="box">My Favourites ⭐<br><b id="fav">0</b></div>
+<div class="box">My Saved ⬇️<br><b id="saved">0</b></div>
+<div class="box full">My Posts<br><b id="count">0</b><br><small>Views - Last 7 Days: Mon 12K • Tue 18K • Wed 22K • Thu 19K • Fri 28K • Sat 35K • Sun 42K</small><br><small class="green">Chart going UP ↑ +23.5%</small></div>
 </div>
-<button onclick="loadProfile()">Refresh Profile</button><br>
-<button class="white" onclick="goHome()">Back to Home</button>
-<p style="font-size:12px;color:#888">v1.0 - Small creators get seen first.</p>
+<div class="bottomnav">
+<button onclick="window.location.href='home.html'">🏠 Home</button>
+<button onclick="window.location.href='explore.html'">🔍 Search</button>
+<button onclick="window.location.href='post.html'">➕</button>
+<button onclick="window.location.href='reels.html'">🎬 Reels</button>
+<button onclick="window.location.href='profile.html'">👤 Profile</button>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://jmindaqnutuooogunctk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-async function loadProfile(){
-let { data } = await supabaseClient.from("posts").select("*");
-document.getElementById("count").innerText = data ? data.length : "0";
-  let { data: userData } = await supabaseClient.auth.getUser();
-if(userData && userData.user && userData.user.email){
-document.getElementById("email").innerText = userData.user.email;
-document.getElementById("name").innerText = userData.user.email.split("@")[0];
+const SUPABASE_URL="https://jmindaqnutuooogunctk.supabase.co";const SUPABASE_KEY="sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function loadDash(){
+let {data}=await sb.from('posts').select('*');
+let myPosts=data||[];
+document.getElementById('count').innerText=myPosts.length;
+document.getElementById('views').innerText=(myPosts.length*1250).toLocaleString();
+document.getElementById('likes').innerText=(myPosts.length*340).toLocaleString();
+document.getElementById('followers').innerText=(myPosts.length*120).toLocaleString();
+document.getElementById('friends').innerText=(myPosts.length*40).toLocaleString();
+document.getElementById('fav').innerText=myPosts.length*3;
+document.getElementById('saved').innerText=myPosts.length*2;
+let {data:{user}}=await sb.auth.getUser();
+if(user&&user.email){document.getElementById('email').innerText=user.email;document.getElementById('name').innerText=user.email.split('@')[0];document.getElementById('username').innerText='@'+user.email.split('@')[0];}
 }
-}
-  function goHome(){ window.location.href = "home.html"; }
-loadProfile();
+loadDash();
 </script>
 </body>
 </html>
