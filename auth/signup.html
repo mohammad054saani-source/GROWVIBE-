@@ -48,8 +48,13 @@ const SUPABASE_URL="https://jmindaqnutuooogunctk.supabase.co
 ";
   const SUPABASE_KEY="sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
 const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let {error}=await sb.auth.signUp({email:email,password:pw,options:{data:{name:name,[STRIPPED]
-if(error){document.getElementById('msg').innerText=error.message;}else{document.getElementById('msg').innerText='Account created! Go to Login.';window.location.href='login.html';}
+let {error}=await sb.auth.signUp({email:email,password:pw});
+if(error){document.getElementById('msg').innerText=error.message;}else{
+let user_id = null;
+let userData = await sb.auth.getUser();
+if(userData.data.user){user_id = userData.data.user.id;}
+await sb.from('profiles').insert([{id:user_id,email:email,full_name:name,birth_date:birth,gender:gender,username:username,job:job,business_name:business,hide_name:hide}]);
+document.getElementById('msg').innerText='Account created! Profile saved! Go to Login.';window.location.href='login.html';}
 }
 </script>
 </body>
