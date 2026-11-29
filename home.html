@@ -1,75 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GROWVIBE - Home</title>
-  <style>
-    body {
-      background: #0a0a0a;
-      color: white;
-      text-align: center;
-      font-family: Arial, sans-serif;
-      padding: 20px;
-    }
-
-    h1 {
-      color: #a3e635;
-      font-size: 40px;
-      letter-spacing: 2px;
-      margin-bottom: 5px;
-    }
-
-    p {
-      color: #ccc;
-    }
-
-    button {
-      background: #a3e635;
-      color: black;
-      border: none;
-      border-radius: 10px;
-      padding: 15px;
-      width: 90%;
-      max-width: 500px;
-      margin: 10px auto;
-      display: block;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      filter: brightness(0.9);
-    }
-
-    .white {
-      background: white;
-    }
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWVIBE - Home</title>
+<style>
+body{background:#0a0a0a;color:white;font-family:Arial;padding:0;margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-size:28px;font-weight:bold}
+.logo span{color:#a3e635}
+.plus{background:#a3e635;color:black;border:none;border-radius:50%;width:40px;height:40px;font-size:24px;cursor:pointer}
+.guestbar{background:#222;color:#ffcc00;text-align:center;padding:8px;font-size:13px}
+.card{background:#111;margin:10px;border-radius:16px;padding:12px}
+.card .who{font-weight:bold}
+.card .time{color:#888;font-size:12px}
+.card .caption{margin:10px 0;font-size:16px}
+.card img,.card video{width:100%;border-radius:12px;display:block}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{border-radius:20px;padding:8px 12px;border:none;cursor:pointer;background:#222;color:white}
+.like{color:#ff3b30 !important;font-weight:bold}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
+.bottomnav button{background:none;border:none;color:white;font-size:16px;cursor:pointer}
+</style>
 </head>
 <body>
-  <h1>GROWVIBE</h1>
-  <p>Don't just post. Grow.</p>
-  <p>Welcome! You are logged in.</p>
-
-  <button type="button" onclick="window.location.href='post.html'">Create Post</button>
-  <button type="button" class="white" onclick="window.location.href='explore.html'">Explore</button>
-  <button type="button" class="white" onclick="window.location.href='profile.html'">My Profile</button>
-  <button type="button" onclick="doLogout()">Log Out</button>
-
-  <p style="font-size:12px;color:#888">v1.0 - Small creators get seen first.</p>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://jmindaqnutuooogunctk.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    async function doLogout() {
-      await supabaseClient.auth.signOut();
-      window.location.href = "auth/login.html";
-    }
-  </script>
+<div class="topbar"><div class="logo">G<span>↗</span> GROWVIBE</div><button class="plus" onclick="window.location.href='post.html'">+</button></div>
+<div id="guestBar" class="guestbar" style="display:none">You are watching as Guest - Sign Up to Post and Follow</div>
+<div id="feed"><p style="text-align:center;color:#888">Loading feed...</p></div>
+<div style="height:70px"></div>
+<div class="bottomnav">
+<button onclick="window.location.href='home.html'">🏠 Home</button>
+<button onclick="window.location.href='explore.html'">🔍 Search</button>
+<button onclick="window.location.href='post.html'">➕</button>
+<button onclick="window.location.href='reels.html'">🎬 Reels</button>
+<button onclick="window.location.href='profile.html'">👤 Profile</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// COPY YOUR SUPABASE URL + KEY FROM OLD home.html - REPLACE BELOW
+const SUPABASE_URL="https://jmindaqnutuooogunctk.supabase.co";const SUPABASE_KEY="sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+if(window.location.search.includes('guest=1')){document.getElementById('guestBar').style.display='block';}
+async function loadFeed(){
+let {data,error}=await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(20);
+let feed=document.getElementById('feed');
+if(error||!data||data.length===0){feed.innerHTML='<p style="text-align:center;color:#888">No posts yet. Tap + to create first post.</p>';return;}
+feed.innerHTML=data.map(p=>{
+let media='';
+if(p.image_url){if(p.image_url.includes('.mp4')||p.image_url.includes('video')){media=`<video src="${p.image_url}" controls muted playsinline preload="metadata"></video>`;}else{media=`<img src="${p.image_url}">`;}}
+return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="time">${p.created_at?p.created_at.slice(0,10):''}</div><div class="caption">${p.content||''}</div>${media}<div class="actions"><button class="like" onclick="alert('Sign Up to Like')">❤️ Like</button><button onclick="window.location.href='explore.html'">💬 Comment</button><button onclick="alert('Added to Favourites')">⭐ Favourite</button><button onclick="alert('Save - Creator allows Save')">⬇️ Save</button></div></div>`;
+}).join('');
+}
+loadFeed();
+</script>
 </body>
 </html>
