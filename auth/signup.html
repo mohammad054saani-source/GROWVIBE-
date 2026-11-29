@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROWVIBE - Sign Up</title>
+<style>
+body{background:#0a0a0a;color:white;text-align:center;font-family:Arial;padding:20px}
+h1{font-size:40px;letter-spacing:2px}
+input,select{width:90%;max-width:320px;padding:12px;margin:6px;border-radius:12px;border:none;font-size:16px}
+button{border-radius:20px;padding:14px 28px;font-size:18px;border:none;cursor:pointer;margin:10px;width:90%;max-width:320px;background:#a3e635;color:black;font-weight:bold}
+.gender{display:flex;justify-content:center;gap:10px}
+.gender button{background:#222;color:white;width:150px}
+.gender button.active{background:#a3e635;color:black}
+</style>
+</head>
+<body>
+<h1>GROWVIBE</h1>
+<p>Sign Up - Strong Security</p>
+<input id="name" placeholder="Full Name - Required"><br>
+<input id="birth" type="date"><br>
+<p>Gender - Required</p>
+<div class="gender">
+<button type="button" id="maleBtn" onclick="setGender('Male')">Male</button>
+<button type="button" id="femaleBtn" onclick="setGender('Female')">Female</button>
+</div>
+<input id="username" placeholder="Username - e.g. growwithjohn"><br>
+<input id="email" type="email" placeholder="Email"><br>
+<input id="password" type="password" placeholder="Password - Min 8 chars, 1 number, 1 symbol"><br>
+<p>Occupation</p>
+<select id="job"><option>Student</option><option>Creator</option><option>Business Person</option></select><br>
+<input id="business" placeholder="Business Name - if Business / Creator"><br>
+<label><input type="checkbox" id="hideName"> Hide my real name - show only Username</label><br>
+<button onclick="signup()">Sign Up - Free</button>
+<p id="msg"></p>
+<p><a href="login.html" style="color:#a3e635">Already have account? Log In</a></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+let gender="";
+function setGender(g){gender=g;document.getElementById('maleBtn').classList.toggle('active',g==='Male');document.getElementById('femaleBtn').classList.toggle('active',g==='Female');}
+async function signup(){
+let name=document.getElementById('name').value;let birth=document.getElementById('birth').value;let username=document.getElementById('username').value;let email=document.getElementById('email').value;let pw=document.getElementById('password').value;let job=document.getElementById('job').value;let business=document.getElementById('business').value;let hide=document.getElementById('hideName').checked;
+if(!name||!birth||!gender||!username||!email||!pw){document.getElementById('msg').innerText='Fill Name, Birth Date, Gender, Username, Email, Password - All Required';return;}
+if(pw.length<8){document.getElementById('msg').innerText='Password must be 8+ chars';return;}
+document.getElementById('msg').innerText='Creating account...';
+// COPY YOUR SUPABASE URL + KEY FROM login.html - REPLACE BELOW
+const SUPABASE_URL="https://jmindaqnutuooogunctk.supabase.co
+";
+  const SUPABASE_KEY="sb_publishable_uMbzDNypMhww4KtuBbbjGg_OzOgkI7W";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let {error}=await sb.auth.signUp({email:email,password:pw,options:{data:{name:name,[STRIPPED]
+if(error){document.getElementById('msg').innerText=error.message;}else{document.getElementById('msg').innerText='Account created! Go to Login.';window.location.href='login.html';}
+}
+</script>
+</body>
+</html>
