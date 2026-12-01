@@ -53,8 +53,7 @@ if(error||!data||data.length===0){feed.innerHTML='<p style="text-align:center;co
 feed.innerHTML=data.map(p=>{
 let media='';
 if(p.image_url){if(p.image_url.includes('.mp4')||p.image_url.includes('video')){media=`<video src="${p.image_url}" controls muted playsinline preload="metadata"></video>`;}else{media=`<img src="${p.image_url}">`;}}
-return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="time">${p.created_at?p.created_at.slice(0,10):''}</div><div class="caption">${p.content||''}</div>${media}<div class="actions"><button class="like" onclick="alert('Sign Up to Like')">❤️ Like</button><button onclick="window.location.href='explore.html'">💬 Comment</button><button onclick="alert('Added to Favourites')">⭐ Favourite</button><button onclick="alert('Save - Creator allows Save')">⬇️ Save</button></div></div>`;
-}).join('');
+return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="time">${p.created_at?p.created_at.slice(0,10):''}</div><div class="caption">${p.content||''}</div>${media}<div class="actions"><button onclick="this.classList.toggle('liked');this.innerText=this.classList.contains('liked')?'♥ Liked 2.1K':'♡ Like 2.1K'">♡ Like 2.1K</button><button onclick="alert('Comment')">♡ Comment 384</button><button onclick="this.classList.toggle('faved');this.innerText=this.classList.contains('faved')?'★ Faved 512':'☆ Favourite 512'">☆ Favourite 512</button><button onclick="this.classList.toggle('saved');this.innerText=this.classList.contains('saved')?'↓ Saved':'↓ Save'">↓ Save</button><button onclick="alert('Message - Chat')">✉ Message</button></div><div class="commentbar"><input placeholder="Write a comment..."><button onclick="alert('Comment sent')">Send</button></div></div>`;
 }
 loadFeed();
 </script>
