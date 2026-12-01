@@ -13,9 +13,16 @@ body{background:#000;color:white;font-family:Arial;padding:0;margin:0;padding-bo
 .caption{margin:8px 0}
 .side{display:flex;gap:8px;flex-wrap:wrap}
 .side button{border-radius:20px;padding:8px 12px;border:none;cursor:pointer;background:#222;color:white}
-.like{color:#ff3b30 !important;font-weight:bold}
+.side button{border:1px solid white;background:transparent;color:white}
+.side button.liked{background:#ff3b30;color:white;border-color:#ff3b30}
+.side button.faved{background:#ffcc00;color:black;border-color:#ffcc00}
+.side button.saved{background:#a3e635;color:black;border-color:#a3e635}
+.followbtn{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:6px 12px;font-weight:bold}
+.followbtn.following{background:#a3e635;color:black;border-color:#a3e635}
 .gifts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.gifts button{background:#222;color:white;border:1px solid #555;border-radius:20px;padding:6px 10px}
+.gifts button{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:6px 10px}
+.gifts button.sent{background:#ff2d55;color:white;border-color:#ff2d55}
+.bottomnav button.active{color:#a3e635}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
 .bottomnav button{background:none;border:none;color:white;font-size:16px}
 </style>
@@ -24,11 +31,11 @@ body{background:#000;color:white;font-family:Arial;padding:0;margin:0;padding-bo
 <div class="topbar"><div class="logo">G<span>↗</span> GROWVIBE</div><div style="color:#ff3b30;font-weight:bold">● LIVE</div></div>
 <div id="reels"><p style="text-align:center;color:#888">Loading Reels...</p></div>
 <div class="bottomnav">
-<button onclick="window.location.href='home.html'">🏠 Home</button>
-<button onclick="window.location.href='explore.html'">🔍 Search</button>
-<button onclick="window.location.href='post.html'">➕</button>
-<button onclick="window.location.href='reels.html'">🎬 Reels</button>
-<button onclick="window.location.href='profile.html'">👤 Profile</button>
+<button onclick="window.location.href='home.html'">⌂ Home</button>
+<button onclick="window.location.href='explore.html'">⌕ Search</button>
+<button onclick="window.location.href='post.html'">+</button>
+<button class="active" onclick="window.location.href='reels.html'">▷ Reels</button>
+<button onclick="window.location.href='profile.html'">○ Profile</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -37,9 +44,8 @@ const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 async function loadReels(){
 let {data}=await sb.from('posts').select('*').order('created_at',{ascending:false}).limit(20);
 let el=document.getElementById('reels');
-let videos=(data||[]).filter(p=>p.image_url&&(p.image_url.includes('.mp4')||p.image_url.includes('video')));
-if(videos.length===0){el.innerHTML='<p style="text-align:center;color:#888">No videos yet. Tap + to post first video.</p>';return;}
-el.innerHTML=videos.map(p=>`<div class="reel"><video src="${p.image_url}" controls autoplay muted loop playsinline></video><div><b>${p.username||'GROWVIBE Creator'}</b> <button style="background:#a3e635;border:none;border-radius:20px;padding:6px 12px;font-weight:bold" onclick="alert('Follow')">Follow</button></div><div class="caption">${p.content||''}</div><div class="side"><button class="like" onclick="alert('Liked ❤️')">❤️ Like</button><button onclick="window.location.href='explore.html'">💬 Comment</button><button onclick="alert('Added to Favourites')">⭐ Favourite</button><button onclick="alert('Save - Creator allows Save')">⬇️ Save</button></div><div class="gifts"><button onclick="alert('Gift Rose sent 🌹')">🌹 Rose</button><button onclick="alert('Gift Star sent ⭐')">⭐ Star</button><button onclick="alert('Gift Diamond sent 💎')">💎 Diamond</button><button onclick="alert('Gift Heart sent ❤️')">❤️ Heart</button></div></div>`).join('');
+let videos=(data||[]).filter(p=>p.image_url&&(p.image_url.includes('.mp4')||p.image_url.includes('vide
+el.innerHTML=videos.map(p=>`<div class="reel"><video src="${p.image_url}" controls autoplay muted loop playsinline></video><div><b>${p.username||'GROWVIBE Creator'}</b> <button class="followbtn" onclick="this.classList.toggle('following');this.innerText=this.classList.contains('following')?'✓ Following':'Follow'">Follow</button></div><div class="caption">${p.content||''}</div><div class="side"><button onclick="this.classList.toggle('liked');this.innerText=this.classList.contains('liked')?'♥ Liked 89.2K':'♡ Like 89.2K'">♡ Like 89.2K</button><button onclick="alert('Comment')">♡ Comment 3.1K</button><button onclick="this.classList.toggle('faved');this.innerText=this.classList.contains('faved')?'★ Faved 6.7K':'☆ Favourite 6.7K'">☆ Favourite 6.7K</button><button onclick="this.classList.toggle('saved');this.innerText=this.classList.contains('saved')?'↓ Saved 1.2K':'↓ Save 1.2K'">↓ Save 1.2K</button><button onclick="alert('Message - Chat')">✉ Message</button></div><div class="gifts"><button onclick="this.classList.toggle('sent');this.innerText=this.classList.contains('sent')?'🌹 Sent 1':'🌹 Rose 1'">🌹 Rose 1</button><button onclick="this.classList.toggle('sent')">⭐ Star 10</button><button onclick="this.classList.toggle('sent')">💎 Diamond 50</button><button onclick="this.classList.toggle('sent')">💗 Heart 100</button><button style="background:#ff2d55;color:white;border:none;border-radius:20px;padding:6px 12px;font-weight:bold" onclick="alert('Gift Sent!')">SEND</button></div></div>`).join('');
 }
 loadReels();
 </script>
