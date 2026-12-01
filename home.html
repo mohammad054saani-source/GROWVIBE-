@@ -16,8 +16,14 @@ body{background:#0a0a0a;color:white;font-family:Arial;padding:0;margin:0}
 .card .caption{margin:10px 0;font-size:16px}
 .card img,.card video{width:100%;border-radius:12px;display:block}
 .actions{display:flex;gap:8px;margin-top:10px}
-.actions button{border-radius:20px;padding:8px 12px;border:none;cursor:pointer;background:#222;color:white}
-.like{color:#ff3b30 !important;font-weight:bold}
+.actions button{border-radius:20px;padding:8px 12px;border:1px solid white;cursor:pointer;background:transparent;color:white}
+.actions button.liked{background:#ff3b30;color:white;border-color:#ff3b30}
+.actions button.faved{background:#ffcc00;color:black;border-color:#ffcc00}
+.actions button.saved{background:#a3e635;color:black;border-color:#a3e635}
+.commentbar{display:flex;gap:6px;margin-top:10px}
+.commentbar input{flex:1;padding:10px;border-radius:20px;border:1px solid white;background:transparent;color:white}
+.commentbar button{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:10px 14px}
+.bottomnav button.active{color:#a3e635}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #333}
 .bottomnav button{background:none;border:none;color:white;font-size:16px;cursor:pointer}
 </style>
