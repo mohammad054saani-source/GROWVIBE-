@@ -48,7 +48,7 @@ if(!data||data.length===0){el.innerHTML='<p style="text-align:center;color:#888"
 el.innerHTML=data.map(p=>{
 let media='';
 if(p.image_url){if(p.image_url.includes('.mp4')||p.image_url.includes('video')){media=`<video src="${p.image_url}" controls muted playsinline preload="metadata" onclick="window.location.href='reels.html'"></video>`;}else{media=`<img src="${p.image_url}">`;}}
-return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="caption">${p.content||''}</div>${media}<br><button class="follow" onclick="alert('Follow - Sign Up to Follow')">Follow</button> <button style="background:#222;color:white;border:none;border-radius:20px;padding:8px 16px" onclick="window.location.href='reels.html'">▶ Reels</button></div>`;
+return `<div class="card"><div class="who">${p.username||'GROWVIBE Creator'}</div><div class="caption">${p.content||''}</div>${media}<br><button class="follow"onclick="this.classList.toggle('following');this.innerText=this.classList.contains('following')?'✓ Following':'Follow'" >Follow</button> <button style="background:#222;color:white;border:none;border-radius:20px;padding:8px 16px" onclick="window.location.href='reels.html'">▶ Reels</button></div>`;
 }).join('');
 }
 async function loadProfiles(){
@@ -56,7 +56,7 @@ let {data}=await sb.from('posts').select('username').limit(10);
 let el=document.getElementById('profiles');
 let names=[...new Set((data||[]).map(x=>x.username).filter(Boolean))];
 if(names.length===0){el.innerHTML='<p style="text-align:center;color:#888">No profiles yet.</p>';return;}
-el.innerHTML=names.map(n=>`<div class="card">${n} <button class="follow" style="float:right" onclick="alert('Follow ${n} - Sign Up to Follow')">Follow</button><div style="clear:both;font-size:12px;color:#888">Follow back = Friends</div></div>`).join('');
+el.innerHTML=names.map(n=>`<div class="card">${n} <button class="follow" style="float:right" onclick="this.classList.toggle('following');this.innerText=this.classList.contains('following')?'✓ Following':'Follow'" >Follow</button><div style="clear:both;font-size:12px;color:#888">Follow back = Friends</div></div>`).join('');
 }
 function doSearch(){
 let q=document.getElementById('q').value.toLowerCase();
