@@ -13,7 +13,9 @@ h2{padding:0 16px}
 .card .who{font-weight:bold}
 .card .caption{margin:8px 0}
 .card img,.card video{width:100%;border-radius:12px}
-.follow{background:#a3e635;color:black;border:none;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.follow{background:transparent;color:white;border:1px solid white;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer}
+.follow.following{background:#a3e635;color:black;border-color:#a3e635}
+.bottomnav button.active{color:#a3e635}
 .searchbar{position:fixed;bottom:60px;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;border-top:1px solid #333}
 .searchbar input{flex:1;padding:12px;border-radius:20px;border:none;font-size:16px}
 .searchbar button{background:#a3e635;border:none;border-radius:20px;padding:12px 16px;font-weight:bold}
@@ -29,11 +31,11 @@ h2{padding:0 16px}
 <div id="profiles"><p style="text-align:center;color:#888">Loading profiles...</p></div>
 <div class="searchbar"><input id="q" placeholder="Search videos, profiles, pages..."><button onclick="doSearch()">Search</button></div>
 <div class="bottomnav">
-<button onclick="window.location.href='home.html'">🏠 Home</button>
-<button onclick="window.location.href='explore.html'">🔍 Search</button>
-<button onclick="window.location.href='post.html'">➕</button>
-<button onclick="window.location.href='reels.html'">🎬 Reels</button>
-<button onclick="window.location.href='profile.html'">👤 Profile</button>
+<button onclick="window.location.href='home.html'">⌂ Home</button>
+<button class="active" onclick="window.location.href='explore.html'">⌕ Search</button>
+<button onclick="window.location.href='post.html'">+</button>
+<button onclick="window.location.href='reels.html'">▷ Reels</button>
+<button onclick="window.location.href='profile.html'">○ Profile</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
